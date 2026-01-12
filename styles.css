@@ -1,96 +1,123 @@
-@media (max-width: 768px) {
-  body,
-  html {
-    max-width: 1200px;
-    width: 100%;
-    text-align: center;
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
-
-  .header {
-    margin: 0;
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-  }
-  .nav-bars ul {
-    margin-bottom: -10px;
-    margin-left: -40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .header .nav-bars {
-    
-  }
-
-  .logo {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-  }
-
-  .text {
-    margin: 20px;
-    width: 300px;
-  }
-
-  .main-div {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #my-id,
-  #my-about {
-    width: 250px;
-  }
-
-  .sub-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
-
-  .skills {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #skill {
-    width: 200px;
-  }
-
-  .project-stack {
-    display: flex;
-    flex-direction: column;
-  }
-
-  #form {
-    display: flex;
-    flex-direction: column;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-  * , *::before, *::after {
-    box-sizing: border-box;
-  }
+/* Reset common default spacing so the page has no unexpected edges */
+html,
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
 
+main {
+  flex-grow: 1;
+}
+
+@font-face {
+  font-family: "DancingScript";
+  src: url("./fonts/DancingScript-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: "OpenSans";
+  src: url(./fonts/OpenSans.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Lobster";
+  src: url(./fonts/Lobster.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Agbalumo";
+  src: url(./fonts/Agbalumo.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url(./fonts/Roboto.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Pacifico";
+  src: url(./fonts/Pacifico.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "CaviarDreams";
+  src: url(./fonts/CaviarDreams.woff) format(woff);
+}
+/* Remove default margins from common elements that create page gaps */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Prevent the small inline-image gap under <img> elements */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ensure footer doesn't add unexpected spacing at the bottom */
+footer {
+  margin-top: 100px;
+  padding: 10px 0;
+  font-family: monospace;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+footer a {
+  padding-top: 10px;
+}
 
 body {
-  margin: 0;
   text-align: center;
-  background-color: rgb(213, 214, 214);
+  /*background-image: linear-gradient(rgba(0, 0, 0, 0.8)),
+    url(./images/coding-bg.jpg);*/
+  background: #121212;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #f5f1e8;
+}
+
+.skills-list {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  gap: 20px;
+  padding: 10px;
+}
+
+.my-skills {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: rgb(31, 4, 4);
-  padding: 5px 20px;
+  /*background-color: #2c2c2c;*/
+  padding: 0px 20px;
 }
 
 .nav-bars ul {
@@ -102,29 +129,38 @@ body {
 .nav-bars a {
   text-decoration: none;
   color: #f0f8ff;
-  font-family: Tahoma;
+  /*color: #252020;*/
+  font-family: "OpenSans", sans-serif;
   font-size: 15px;
-  background-color: rgb(117, 56, 56);
-  border-radius: 5px;
+  /*background-color: #ff6a00;*/
+  border-radius: 10px 5px;
   padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  /*box-shadow: 0 0 10px #ff4500, 0 0 20px #ff6347, 0 0 30px #ffa500;*/
 }
 
 .nav-bars a:hover {
-  background-color: aliceblue;
+  background-color: #b33000;
   color: #000000;
+  box-shadow: 0 0 20px #ff4500, 0 0 40px #ff6347, 0 0 60px #ffa500;
 }
 
 .logo {
   display: flex;
   align-items: center;
   color: aliceblue;
+  font-family: "Lobster", sans-serif;
+  font-size: 20px;
+  margin-bottom: -50px;
+}
+
+.logo h2 {
+  text-shadow: 2px 3px 1px rgb(221, 71, 2);
 }
 
 .main-content {
-  margin: 10px;
-  background-color: #fff;
   border-radius: 20px;
-  padding: 10px;
 }
 
 .main-div {
@@ -133,6 +169,13 @@ body {
   align-items: center;
 }
 
+#sub-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
 .text {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-size: 25px;
@@ -140,7 +183,8 @@ body {
 
 .contact {
   text-decoration: none;
-  background-color: blue;
+  background-color: #b33000;
+  transition: all 0.3s ease;
   border-radius: 50px;
   padding: 5px 10px;
   color: #f0f8ff;
@@ -148,10 +192,10 @@ body {
   cursor: pointer;
 }
 
-footer {
-  padding: 20px;
-  margin-bottom: -100px;
+.contact:hover {
+  background-color: #ff4500;
   color: #000000;
+  box-shadow: 0 0 20px #ff4500, 0 0 40px #ff6347, 0 0 60px #ffa500;
 }
 
 .whatsapp-icon {
@@ -187,7 +231,7 @@ footer {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: Calibri;
+  font-family: "Calibri";
 }
 
 #my-about {
@@ -200,13 +244,6 @@ footer {
   font-size: 20px;
 }
 
-.skills {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-}
-
 #skill {
   padding: 50px 10px;
   width: 100px;
@@ -216,27 +253,15 @@ footer {
   font-size: 20px;
 }
 
-.py {
-  background-color: rgb(85, 14, 14);
+.main-project-content {
+  color: #fff;
+  padding: 20px;
 }
-
-.java {
-  background-color: rgb(88, 81, 36);
-}
-
-.ml {
-  background-color: rgb(12, 59, 12);
-}
-
-.css {
-  background-color: rgb(22, 22, 75);
-}
-
-
 .project-stack {
   display: flex;
   justify-content: center;
   align-items: center;
+  padding-top: 20px;
   gap: 20px;
 }
 
@@ -247,30 +272,37 @@ footer {
   justify-content: center;
   border-radius: 20px;
   padding: 10px;
-  box-shadow: 4px 4px 4px grey;
-  background-color: rgb(181, 187, 181);
+  box-shadow: 4px 4px 4px #5f5a58;
+  background: rgba(73, 72, 71, 0.5);
   width: 300px;
   height: 400px;
+  transition: all 0.4s ease;
+  transform: scale(1);
 }
 
 #proj a {
   text-decoration: none;
-  background-color: rgb(253, 255, 254);
+  background-color: rgb(155, 155, 155);
   padding: 5px 10px;
   border-radius: 5px 10px;
-  color: darkblue;
+  color: #090953;
   font-family: Verdana;
   cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.4s ease;
+  transform: scale(1);
 }
 
 #proj a:hover {
-  background-color: #000000;
-  color: #fff;
+  /*background-color: #000000;
+  color: #fff;*/
+  background: #b33000;
+  color: #f5f1e8;
+  /*box-shadow: 0 0 20px #b33000, 0 0 40px #b33000, 0 0 60px #ff4400;*/
+  box-shadow: 0 0 20px #ff4500, 0 0 40px #ff6347, 0 0 60px #ffa500;
 }
 
-
 .contact-form {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.9)), url(./images/contact-bg.jpg);
   background-position: center;
   border-radius: 20px;
   margin: 10px 20px;
@@ -284,7 +316,7 @@ footer {
 }
 
 #form {
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -294,10 +326,12 @@ footer {
   margin-bottom: 20px;
   margin-left: 20px;
   border: 1px solid #000;
-  background-color: rgb(5, 1, 31);
+  background-color: #b33000;
+  font-family: 'OpenSans', sans-serif;
+  font-size: 15px;
   color: #ffffff;
   padding: 10px;
-  width: 200px;
+  width: 270px;
   border-radius: 5px 10px;
 }
 
@@ -311,26 +345,359 @@ footer {
 #message {
   border-radius: 5px 10px;
   border: 1px solid #000;
-  background-color: rgb(5, 1, 31);
-  color: #fff;
+  background-color: #b33000;
+  color: #f7e9e9;
+  font-family: 'OpenSans', sans-serif;
+  font-size: 15px;
+  margin-left: 20px;
+  padding: 10px;
+}
+
+form input::placeholder,
+textarea::placeholder {
+  color: #999595;
+  opacity: 1;
+}
+
+#submit,
+#reset {
+  transition: all 0.3s ease;
+  transform: scale(1);
+  color: #000;
+  cursor: pointer;
+  border: none;
+}
+
+#submit:hover,
+#reset:hover {
+  box-shadow: 0 0 20px #ff4500, 0 0 40px #ff6347, 0 0 60px #ffa500;
+  color: #000000;
+  border: none;
+
 }
 
 .anchor-email a {
   text-decoration: none;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 15px;
-  color: #fff;
-  background-color: #000;
+  color: #2285be;
   padding: 10px;
-  border-radius: 10px;
 }
 
 .anchor-email a:hover {
-  color: red;
+  color: #ff4500;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  transform: scale(1);
+  text-shadow: 0 0 10px #ff4500, 0 0 20px #ff6347, 0 0 30px #ffa500;
 }
 
 .anchor-email {
-  
   padding: 10px;
-  
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*The following styles are for the about-me.html*/
+.about-main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.image-card {
+  background: rgba(49, 48, 47, 0.8);
+  box-shadow: 0 0 10px #b33000, 0 0 20px #b33000, 0 0 30px #b33000;
+  transition: all 0.3s ease;
+  transform: scale(1);
+  height: 300px;
+  max-width: 260px;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  border-radius: 100px 100px 30px 30px;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 10px;
+}
+
+/*.image-card:hover {
+  box-shadow: 0 0 20px #b33000, 0 0 40px #b33000, 0 0 80px #b33000;
+  transition: all 0.5s ease;
+  transform: scale(1.05);
+}*/
+
+.about-me-image {
+  margin-top: -50px;
+}
+
+.about-svg {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.svgzz {
+  border: 2px solid rgb(175, 175, 175);
+  border-radius: 50px;
+  padding: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+.svgzz:hover {
+  transform: scale(1.4);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px #ff4500, 0 0 20px #ff6347, 0 0 30px #b33000;
+  background: #b33000;
+}
+
+#whatsapp {
+  color: rgb(2, 100, 2);
+}
+
+#twitter {
+  color: rgb(0, 0, 255);
+}
+
+#linkedin {
+  color: rgb(0, 0, 255);
+}
+
+#ig {
+  color: rgb(255, 11, 255);
+}
+
+#github {
+  color: #000;
+}
+
+.info-svg {
+  background: linear-gradient(
+    to bottom,
+    rgb(202, 198, 198),
+    rgba(0, 0, 255, 0.8),
+    rgb(25, 41, 182)
+  );
+  padding: 5px;
+  border-radius: 50px;
+}
+
+.my-self {
+  margin: 0 40px;
+}
+
+.personal-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px;
+}
+
+.personal-details-table {
+  font-family: "OpenSans", sans-serif;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.personal-details-table ul {
+  list-style: none;
+}
+
+.questionnaire {
+  color: #ff4500;
+  font-weight: bold;
+}
+
+.questionnaire,
+.detail {
+  text-align: left;
+  font-size: 25px;
+}
+
+.interest-svgs {
+  display: grid;
+  grid-template-columns: repeat(5, 100px);
+  grid-template-rows: repeat(2, 100px);
+  gap: 20px;
+}
+
+.svg-and-title {
+  background: rgba(255, 69, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.svg-and-title svg .my-interest {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Roboto", sans-serif;
+}
+
+#details-and-interests {
+  /*display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 50px;*/
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  body,
+  html {
+    /*margin: 0;
+    min-height: 100vh;*/
+    max-width: 1200px;
+    width: 100%;
+    text-align: center;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .header {
+    margin: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-bars ul {
+    margin-bottom: -10px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-bars a {
+    font-size: 15px;
+  }
+
+  .logo {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-bottom: -60px;
+  }
+
+  .logo h1 {
+    margin-top: -30px;
+  }
+
+  .text {
+    margin: 20px;
+    width: 300px;
+  }
+
+  .main-div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #my-id,
+  #my-about {
+    width: 300px;
+    height: 300px;
+  }
+
+  .sub-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .skills {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #skill {
+    width: 200px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #form {
+    display: flex;
+    flex-direction: column;
+    margin-left: -20px;
+  }
+
+  #proj {
+    width: 270px;
+  }
+
+  .skills-list {
+    font-size: 15px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .skills-list > :last-child {
+    grid-column: 2 / 3;
+  }
+
+  #details-and-interests {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .personal-details-table {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .detail ul,
+  .questionnaire ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    font-size: 15px;
+    margin-left: 0px;
+  }
+
+  #details-and-interests h2 {
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+
+  .interest-svgs {
+    display: grid;
+    grid-template-columns: repeat(2, 100px);
+    grid-template-rows: repeat(5, 100px);
+    gap: 30px;
+  }
 }

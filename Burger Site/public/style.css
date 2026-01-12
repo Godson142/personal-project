@@ -497,10 +497,6 @@ footer p {
 
 /*Styling for about.html*/
 
-#about-page {
-  padding: 40px;
-}
-
 .mission {
   display: flex;
   justify-content: center;
